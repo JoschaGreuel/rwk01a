@@ -20,3 +20,18 @@ File or Folder | Purpose
 ## Learn More
 
 Learn more at <https://cap.cloud.sap>.
+
+
+## Practical Training Guide
+
+This repository includes a comprehensive step-by-step practical guide for Course 065: Developing Side-by-Side Extensions for SAP S/4HANA: The Clean Core Approach.
+
+The guide covers:
+
+- Environment preparation and required development tools
+- Demo 1: CAP application development and review workflow
+- Demo 2: SAP S/4HANA Business Partner API integration
+- Demo 3: SAP Fiori Elements application development
+- Demo 4: SAP BTP Cloud Foundry deployment overview
+
+[Download the Full Practical Training Guide (Word)](docs/SAP-CAP-Business-Partner-Review-Practical-Guide.pdf)
