@@ -34,4 +34,4 @@ The guide covers:
 - Demo 3: SAP Fiori Elements application development
 - Demo 4: SAP BTP Cloud Foundry deployment overview
 
-[Download the Full Practical Training Guide (Word)](docs/SAP-CAP-Business-Partner-Review-Practical-Guide.pdf)
+[Download the Full Practical Training Guide (PDF)](docs/SAP-CAP-Business-Partner-Review-Practical-Guide.pdf)
