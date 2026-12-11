@@ -1,0 +1,45 @@
+@base = http://localhost:4004/odata/v4/review
+@id = 0a8201df-9e13-4392-8c74-bed0463de1e7
+
+### 1 - List initial data (200; ten records)
+GET {{base}}/Reviews
+
+### 2 - Create a disposable review (201)
+POST {{base}}/Reviews
+Content-Type: application/json
+
+{
+    "businessPartnerID": "11",
+    "proposedName": "CRUD Test Partner",
+    "reason": "Verify review creation",
+    "reviewer": "Demo Reviewer"
+}
+
+### 3 - Read the created review (200)
+GET {{base}}/Reviews({{id}})
+
+### 4 - Edit an eligible review (200 or 204)
+PATCH {{base}}/Reviews({{id}})
+Content-Type: application/json
+
+{
+    "reviewer": "Senior Reviewer",
+    "reason": "Updated review reason"
+}
+
+### 5 - Verify update (200)
+GET {{base}}/Reviews({{id}})
+
+### 6 - Reject direct status modification (400)
+PATCH {{base}}/Reviews({{id}})
+Content-Type: application/json
+
+{
+    "status": "INVALID"
+}
+
+### 7 - Delete the disposable review (204)
+DELETE {{base}}/Reviews({{id}})
+
+### 8 - Verify deletion (404)
+GET {{base}}/Reviews({{id}})

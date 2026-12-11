@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Environment variables and private credentials
+.env
+.env.*
+!.env.example
+.cdsrc-private.json
+default-*.json
+*.pem
+*.key
+
+# Local databases and backups
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+
+# Generated build files
+target/
+_out/
+gen/
+dist/
+.cds/
+
+# MTA build and deployment files
+mta_archives/
+*_mta_build_tmp/
+*.mtar
+
+# CAP TypeScript model generation (@cap-js/cds-typer)
+@cds-models/
+
+# Log files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

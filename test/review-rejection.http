@@ -1,0 +1,39 @@
+@base = http://localhost:4004/odata/v4/review
+@id = 656192af-4d97-4862-a299-3b10e2d9dacc
+
+### 1 - Create a second pending review (201)
+POST {{base}}/Reviews
+Content-Type: application/json
+
+{
+    "businessPartnerID": "202",
+    "proposedName": "Partner Update",
+    "reason": "Company information correction",
+    "reviewer": "Senior Reviewer"
+}
+
+### 2 - Start review (200; IN_REVIEW)
+POST {{base}}/Reviews({{id}})/ReviewService.startReview
+Content-Type: application/json
+
+{}
+
+### 3 - Reject without a note (400 expected)
+POST {{base}}/Reviews({{id}})/ReviewService.reject
+Content-Type: application/json
+
+{}
+
+### 4 - Reject with a note (200; REJECTED)
+POST {{base}}/Reviews({{id}})/ReviewService.reject
+Content-Type: application/json
+
+{
+    "decisionNote": "Insufficient evidence for the proposed correction"
+}
+
+### 5 - Verify stored decision (200)
+GET {{base}}/Reviews({{id}})
+
+### 6 - Confirm completed-record protection (409)
+DELETE {{base}}/Reviews({{id}})

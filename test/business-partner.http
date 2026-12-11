@@ -1,0 +1,22 @@
+@base = http://localhost:4004/odata/v4/business-partner
+
+### 1 - Read SAP sandbox Business Partners
+GET {{base}}/BusinessPartners?$top=5
+
+### 2 - Verify Business Partner 11
+GET {{base}}/BusinessPartners?$filter=BusinessPartner%20eq%20%2711%27
+
+### 3 - Verify Business Partner 202
+GET {{base}}/BusinessPartners?$filter=BusinessPartner%20eq%20%27202%27
+
+### 4 - Verify Business Partner 203
+GET {{base}}/BusinessPartners?$filter=BusinessPartner%20eq%20%27203%27
+
+### 5 - Verify Business Partner 1018
+GET {{base}}/BusinessPartners?$filter=BusinessPartner%20eq%20%271018%27
+
+### 6 - Verify Business Partner 1710
+GET {{base}}/BusinessPartners?$filter=BusinessPartner%20eq%20%271710%27
+
+### 7 - Verify existing local review records
+GET http://localhost:4004/odata/v4/review/Reviews

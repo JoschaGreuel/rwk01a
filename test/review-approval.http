@@ -1,0 +1,46 @@
+@base = http://localhost:4004/odata/v4/review
+@id = 0ba5c3e7-4dbf-42bc-b456-ef5e6d5f6ce2
+
+### 1 - Create a pending review (201)
+POST {{base}}/Reviews
+Content-Type: application/json
+
+{
+    "businessPartnerID": "11",
+    "proposedName": "Cust15 Updated",
+    "reason": "Name correction",
+    "reviewer": "Demo Reviewer"
+}
+
+### 2 - Approve too early (409 expected)
+POST {{base}}/Reviews({{id}})/ReviewService.approve
+Content-Type: application/json
+
+{
+    "decisionNote": "Approved"
+}
+
+### 3 - Start review (200; IN_REVIEW)
+POST {{base}}/Reviews({{id}})/ReviewService.startReview
+Content-Type: application/json
+
+{}
+
+### 4 - Approve with decision note (200; APPROVED)
+POST {{base}}/Reviews({{id}})/ReviewService.approve
+Content-Type: application/json
+
+{
+    "decisionNote": "Business partner change reviewed and approved"
+}
+
+### 5 - Verify stored status and decision note (200)
+GET {{base}}/Reviews({{id}})
+
+### 6 - Confirm completed-record protection (409)
+PATCH {{base}}/Reviews({{id}})
+Content-Type: application/json
+
+{
+    "reviewer": "Another Reviewer"
+}
